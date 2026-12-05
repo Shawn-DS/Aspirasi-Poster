@@ -60,7 +60,7 @@ export function StageClueBanner({
             <TranslatableText text="Maklumat Terhad" prefixId="sc-s1-t" activeId={activeWordId} onSelectWord={onSelectWord} />
           </strong>
           <span>
-            <TranslatableText text="Pemohon: Bekas banduan" prefixId="sc-s1-d" activeId={activeWordId} onSelectWord={onSelectWord} />
+            <TranslatableText text="Adam, 29 tahun · Bekas banduan (3 tahun penjara)" prefixId="sc-s1-d" activeId={activeWordId} onSelectWord={onSelectWord} />
           </span>
         </div>
       </div>
@@ -77,7 +77,7 @@ export function StageClueBanner({
             <TranslatableText text="Sijil Latihan Rasmi" prefixId="sc-s2-t" activeId={activeWordId} onSelectWord={onSelectWord} />
           </strong>
           <span>
-            <TranslatableText text="Latihan vokasional diiktiraf" prefixId="sc-s2-d" activeId={activeWordId} onSelectWord={onSelectWord} />
+            <TranslatableText text="Sijil vokasional · Kemahiran komputer & pelanggan" prefixId="sc-s2-d" activeId={activeWordId} onSelectWord={onSelectWord} />
           </span>
         </div>
       </div>
@@ -93,7 +93,7 @@ export function StageClueBanner({
           <TranslatableText text="Amaran Risiko" prefixId="sc-s3-t" activeId={activeWordId} onSelectWord={onSelectWord} />
         </strong>
         <span>
-          <TranslatableText text="Kes kewangan · Jawatan juruwang" prefixId="sc-s3-d" activeId={activeWordId} onSelectWord={onSelectWord} />
+          <TranslatableText text="Kes pecah amanah · Jawatan juruwang" prefixId="sc-s3-d" activeId={activeWordId} onSelectWord={onSelectWord} />
         </span>
       </div>
     </div>
@@ -115,7 +115,18 @@ export default function SceneStage({
 
   return (
     <div className={`scene-stage phase-${phase}`} aria-label="Ilustrasi suasana temu duga">
-      <img key={phase} src={SCENE_ART[phase]} alt="" className="scene-art-img" />
+      <div className="scene-art-breathe">
+        <img key={phase} src={SCENE_ART[phase]} alt="" className="scene-art-img" />
+      </div>
+      <div className="scene-ambience" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
       <div className="scene-paper-vignette" aria-hidden="true" />
       <div className="scene-preload" aria-hidden="true">
         {Object.values(SCENE_ART).map(src => (

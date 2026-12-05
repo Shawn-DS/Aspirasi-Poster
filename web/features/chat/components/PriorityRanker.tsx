@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Check, GripVertical } from "lucide-react";
 import type { WordLookupResult } from "../data/dictionary";
 import { priorityItemMap, rankingStage } from "../data/story";
@@ -25,8 +25,36 @@ export default function PriorityRanker({
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
   const [dragOffsetY, setDragOffsetY] = useState(0);
   const listRef = useRef<HTMLOListElement>(null);
+  const itemRefs = useRef(new Map<PriorityItemId, HTMLLIElement>());
+  const prevTopsRef = useRef(new Map<PriorityItemId, number>());
   const dragRef = useRef<{ index: number; startY: number; moved: boolean } | null>(null);
   const wasMovedRef = useRef(false);
+
+  useLayoutEffect(() => {
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const nextTops = new Map<PriorityItemId, number>();
+
+    order.forEach((itemId, index) => {
+      const el = itemRefs.current.get(itemId);
+      if (!el) return;
+      const nowTop = el.getBoundingClientRect().top;
+      nextTops.set(itemId, nowTop);
+      const prevTop = prevTopsRef.current.get(itemId);
+      if (!reduced && index !== draggingIndex && prevTop !== undefined) {
+        const dy = prevTop - nowTop;
+        if (Math.abs(dy) > 1) {
+          el.animate(
+            [{ transform: `translateY(${dy}px)` }, { transform: "translateY(0)" }],
+            { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+          );
+        }
+      }
+    });
+
+    prevTopsRef.current = nextTops;
+  }, [order, draggingIndex]);
 
   function swapIndices(from: number, to: number) {
     if (from === to || from < 0 || to < 0 || from >= 3 || to >= 3) return;
@@ -134,6 +162,10 @@ export default function PriorityRanker({
           return (
             <li
               key={itemId}
+              ref={el => {
+                if (el) itemRefs.current.set(itemId, el);
+                else itemRefs.current.delete(itemId);
+              }}
               tabIndex={0}
               aria-label={`#${index + 1} ${item.label}`}
               className={`ranker-item rank-${index + 1}${isSelected ? " is-selected" : ""}${isDragging ? " is-dragging" : ""}`}
@@ -145,7 +177,7 @@ export default function PriorityRanker({
               onClick={() => handleCardTap(index)}
               onKeyDown={e => handleCardKeyDown(index, e)}
             >
-              <span className="ranker-num" aria-hidden="true">{index + 1}</span>
+              <span key={`${itemId}-${index}`} className="ranker-num ranker-num-pop" aria-hidden="true">{index + 1}</span>
 
               <strong className="ranker-label">
                 {dictMode ? (

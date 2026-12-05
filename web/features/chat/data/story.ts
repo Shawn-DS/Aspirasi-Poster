@@ -32,7 +32,7 @@ export const decisionStages: [DecisionStage, DecisionStage, DecisionStage] = [
     badge: "Fasa 1 · Pilihan Awal",
     shortTitle: "Pilihan awal",
     narrative:
-      "Anda ialah majikan. Seorang bekas banduan datang memohon kerja tanpa sebarang maklumat tambahan lain.",
+      "Anda ialah majikan. Adam (29 tahun) baru dibebaskan selepas menjalani hukuman penjara 3 tahun dan datang memohon kerja.",
     question: "Adakah anda mahu memberinya temu duga?",
     choices: BINARY_CHOICES,
   },
@@ -45,7 +45,7 @@ export const decisionStages: [DecisionStage, DecisionStage, DecisionStage] = [
     revealDetail: "Menamatkan latihan vokasional rasmi & memiliki sijil yang diiktiraf",
     revealTone: "condition",
     narrative:
-      "Maklumat baharu muncul: dia telah menamatkan latihan vokasional rasmi dan memiliki sijil yang diiktiraf.",
+      "Maklumat baharu muncul: dia memiliki sijil latihan vokasional yang diiktiraf serta kemahiran komputer asas dan khidmat pelanggan.",
     question: "Adakah pilihan anda berubah?",
     choices: BINARY_CHOICES,
   },
@@ -58,7 +58,7 @@ export const decisionStages: [DecisionStage, DecisionStage, DecisionStage] = [
     revealDetail: "Kesalahan lampau berkaitan kes kewangan · Jawatan dipohon: juruwang",
     revealTone: "risk",
     narrative:
-      "Risiko baharu didedahkan: kesalahan lampaunya berkait terus dengan kerja ini — kes kewangan, manakala jawatan yang dipohon ialah juruwang.",
+      "Risiko baharu didedahkan: kesalahan lampaunya ialah kes pecah amanah kewangan, manakala jawatan yang dipohon ialah juruwang.",
     question: "Apakah pilihan anda sekarang?",
     choices: BINARY_CHOICES,
   },

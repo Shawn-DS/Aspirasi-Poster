@@ -40,6 +40,8 @@ export default function ChatSimulator({
   const [muted, setMuted] = useState(() => sound.isMuted());
   const [activeWord, setActiveWord] = useState<ActiveWordState | null>(null);
   const [dictMode, setDictMode] = useState(false);
+  const [pendingChoice, setPendingChoice] = useState<DecisionValue | null>(null);
+  const decideTimeoutRef = useRef<number | null>(null);
   const frame = useRef<HTMLElement>(null);
   const root = useRef<HTMLElement>(null);
   const resultScroller = useRef<HTMLDivElement>(null);
@@ -63,7 +65,12 @@ export default function ChatSimulator({
   }, [sim.complete]);
 
   useEffect(() => {
-    return () => sound.stopBgm();
+    return () => {
+      if (decideTimeoutRef.current !== null) {
+        window.clearTimeout(decideTimeoutRef.current);
+      }
+      sound.stopBgm();
+    };
   }, []);
 
   useEffect(() => {
@@ -119,12 +126,20 @@ export default function ChatSimulator({
   }
 
   function handleDecide(value: DecisionValue) {
-    if (dictMode) return;
+    if (dictMode || pendingChoice !== null) return;
     setActiveWord(null);
+    setPendingChoice(value);
     sound.startBgm("thinking");
     sound.playChoiceSfx();
     triggerHaptic();
-    sim.decide(value);
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    decideTimeoutRef.current = window.setTimeout(() => {
+      decideTimeoutRef.current = null;
+      sim.decide(value);
+      setPendingChoice(null);
+    }, reduced ? 0 : 480);
   }
 
   function handleRankingChange(next: [PriorityItemId, PriorityItemId, PriorityItemId]) {
@@ -142,6 +157,11 @@ export default function ChatSimulator({
   }
 
   function handleRestart() {
+    if (decideTimeoutRef.current !== null) {
+      window.clearTimeout(decideTimeoutRef.current);
+      decideTimeoutRef.current = null;
+    }
+    setPendingChoice(null);
     setActiveWord(null);
     setDictMode(false);
     sound.startBgm("thinking");
@@ -166,9 +186,20 @@ export default function ChatSimulator({
           <div className="duration"><Clock3 size={16} />{copy.duration}<span />{copy.privacy}</div>
         </div>
         <div className="story-values">
-          {copy.stages.map((label, index) => (
-            <span key={label}><i>{`0${index + 1}`}</i>{label}</span>
-          ))}
+          {copy.stages.map((label, index) => {
+            const stageNum = index + 1;
+            const isDone = stepIndex > stageNum;
+            const isCurrent = stepIndex === stageNum;
+            return (
+              <span
+                key={label}
+                className={isDone ? "is-done" : isCurrent ? "is-current" : undefined}
+              >
+                <i>{`0${stageNum}`}</i>
+                {label}
+              </span>
+            );
+          })}
         </div>
         <div className="project-note"><Briefcase size={22} /><p>{project.subject}</p></div>
         <p className="project-footer">{copy.footer}</p>
@@ -185,7 +216,7 @@ export default function ChatSimulator({
         <header className="sim-topbar">
           <div className="sim-topbar-brand">
             <strong>{project.groupName}</strong>
-            <span>{state.phase === "result" ? copy.resultBadge : `Fasa ${stepIndex} / 4`}</span>
+            <span key={stepIndex}>{state.phase === "result" ? copy.resultBadge : `Fasa ${stepIndex} / 4`}</span>
           </div>
           <div className="sim-topbar-actions">
             <button
@@ -197,6 +228,7 @@ export default function ChatSimulator({
                 setActiveWord(null);
               }}
               aria-pressed={dictMode}
+              aria-label="Translate"
               title="Mod terjemahan perkataan"
             >
               <BookOpen size={13} aria-hidden="true" />
@@ -283,7 +315,11 @@ export default function ChatSimulator({
                       <button
                         key={choice.id}
                         type="button"
-                        className={`sim-choice-btn choice-${choice.id}`}
+                        disabled={pendingChoice !== null}
+                        aria-disabled={pendingChoice !== null}
+                        className={`sim-choice-btn choice-${choice.id}${
+                          pendingChoice === choice.id ? " is-picked" : pendingChoice ? " is-dimmed" : ""
+                        }`}
                         onClick={() => handleDecide(choice.id)}
                       >
                         <span className="sim-choice-icon" aria-hidden="true">

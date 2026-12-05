@@ -87,11 +87,11 @@ assert.equal(finishedSignatures.size, 48, "All 48 decision + ranking routes must
 const { lookupWord, tokenizeText } = await importSource("features/chat/data/dictionary.ts");
 const uiTexts = [
   "Maklumat Terhad",
-  "Pemohon: Bekas banduan",
+  "Adam, 29 tahun · Bekas banduan (3 tahun penjara)",
   "Sijil Latihan Rasmi",
-  "Latihan vokasional diiktiraf",
+  "Sijil vokasional · Kemahiran komputer & pelanggan",
   "Amaran Risiko",
-  "Kes kewangan · Jawatan juruwang",
+  "Kes pecah amanah · Jawatan juruwang",
   "Berubah",
   "Kekal",
   "Beri",

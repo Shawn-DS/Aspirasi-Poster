@@ -919,6 +919,14 @@ export const DICTIONARY: Record<string, WordEntry> = {
   perhatian: { zh: "注意／警示", en: "attention / notice" },
   sahkan: { zh: "確認／提交", en: "confirm / verify" },
   utamakan: { zh: "優先重視／擺在首位", en: "prioritize / value most" },
+  adam: { zh: "亞當（人名）", en: "Adam (name)" },
+  bb: { zh: "檔案編號", en: "file code" },
+  minggu: { zh: "週／星期", en: "week" },
+  pendidikan: { zh: "教育程度／學歷", en: "education" },
+  spm: { zh: "大馬教育文憑（馬來西亞中學畢業會考）", en: "Malaysian Certificate of Education (SPM)" },
+  komputer: { zh: "電腦", en: "computer" },
+  khidmat: { zh: "服務（khidmat pelanggan：客戶服務）", en: "service (khidmat pelanggan: customer service)" },
+  diketahui: { zh: "已知／所知道的", en: "known" },
 };
 
 const TRIM_PUNCT = /^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g;

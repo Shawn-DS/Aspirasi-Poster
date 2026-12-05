@@ -12,6 +12,11 @@ export default function StatisticsPage() {
     <main className="statistics-page">
       <div className="statistics-page-inner">
         <a href="/" className="statistics-back"><ArrowLeft size={18} aria-hidden="true" />Kembali ke simulasi</a>
+        <header className="statistics-hero-header">
+          <span className="statistics-hero-kicker">MPU1032 · PELUANG KEDUA</span>
+          <h1 className="statistics-hero-title">Statistik Peserta</h1>
+          <p className="statistics-hero-sub">Pilihan semua peserta dikemas kini secara langsung, tanpa identiti.</p>
+        </header>
         <StatisticsDashboard />
       </div>
     </main>
